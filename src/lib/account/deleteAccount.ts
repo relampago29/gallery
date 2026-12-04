@@ -12,7 +12,7 @@ import { FieldValue, type Firestore } from "firebase-admin/firestore";
  * ANONIMIZA (não apaga) os pedidos pagos/entregues (paid / fulfilled):
  *   ficam só os campos que provam a transação (data, valor, n.º de fotos,
  *   evento/sessão, estado) sem nada que identifique a pessoa. Base legal:
- *   art. 17.º, n.º 3, al. b) RGPD + art. 123.º CIRC (conservação de registos e
+ *   art. 17.º, n.º 3, al. b) RGPD + art. 52.º CIVA (conservação de registos e
  *   documentos de suporte durante 10 anos). Cada registo leva `retainUntil`
  *   para poder ser apagado quando o prazo terminar.
  *
@@ -24,7 +24,7 @@ import { FieldValue, type Firestore } from "firebase-admin/firestore";
 
 export const PAID_STATUSES = new Set(["paid", "fulfilled"]);
 
-/** Fim do 10.º ano civil seguinte ao da transação (art. 123.º CIRC). */
+/** Fim do 10.º ano civil seguinte ao da transação (art. 52.º CIVA). */
 export function fiscalRetainUntil(transactionMs: number): number {
   const year = new Date(transactionMs).getUTCFullYear();
   return Date.UTC(year + 10, 11, 31, 23, 59, 59);

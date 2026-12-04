@@ -10,10 +10,10 @@
 
 export const LEGAL_ENTITY = {
   brand: "Momentos",
-  /** Nome completo (empresária em nome individual) ou denominação social. */
-  name: "[NOME COMPLETO / DENOMINAÇÃO SOCIAL]",
+  /** Trabalhadora independente (recibos verdes): nome completo, NIF pessoal e domicílio profissional (DL 7/2004, art. 10.º). */
+  name: "[NOME COMPLETO DA VANESSA]",
   nif: "[NIF]",
-  address: "[MORADA FISCAL]",
+  address: "[MORADA PROFISSIONAL]",
   email: "geral@momentos.work",
   site: "momentos.work",
 };
@@ -26,7 +26,7 @@ export type LegalKey = "privacy" | "terms" | "cookies";
 type Locale = "pt" | "en";
 
 const E = LEGAL_ENTITY;
-const who = `${E.name} (NIF ${E.nif}), ${E.address}, que explora a marca ${E.brand}`;
+const who = `${E.name}, trabalhadora independente (NIF ${E.nif}), ${E.address}, que usa a marca ${E.brand}`;
 
 const pt: Record<LegalKey, LegalDoc> = {
   privacy: {
@@ -69,7 +69,7 @@ const pt: Record<LegalKey, LegalDoc> = {
         list: [
           "Conta e ligação às sessões: enquanto a conta existir. Ao eliminares a conta são apagadas de imediato.",
           "Pedidos não pagos (pendentes, rejeitados ou cancelados): apagados quando eliminas a conta.",
-          "Pedidos pagos: guardados sem qualquer dado que te identifique (sem email, nome, conta ou lista de fotos — só data, valor, número de fotos e estado) até ao fim do 10.º ano seguinte ao pagamento, porque a lei fiscal obriga a conservar registos de suporte durante 10 anos (art. 123.º do Código do IRC). Depois são apagados.",
+          "Pedidos pagos: guardados sem qualquer dado que te identifique (sem email, nome, conta ou lista de fotos — só data, valor, número de fotos e estado) até ao fim do 10.º ano seguinte ao pagamento, porque a lei fiscal obriga a conservar registos de suporte durante 10 anos (art. 52.º do Código do IVA). Depois são apagados.",
           "Mensagens de contacto: na caixa de email do responsável, só o tempo necessário para responder e acompanhar o pedido.",
           "Fotografias de sessões privadas: pelo prazo acordado no contrato de serviço fotográfico. Podes pedir a sua eliminação por email.",
           "Registos técnicos dos fornecedores: prazos curtos definidos por cada fornecedor (normalmente até 30 dias).",
@@ -225,7 +225,7 @@ const en: Record<LegalKey, LegalDoc> = {
         list: [
           "Account and session links: until you delete your account.",
           "Unpaid orders: deleted with your account.",
-          "Paid orders: kept without anything identifying you (date, amount, number of photos, status) until the end of the 10th year after payment, as required by Portuguese tax law (art. 123 CIRC), then deleted.",
+          "Paid orders: kept without anything identifying you (date, amount, number of photos, status) until the end of the 10th year after payment, as required by Portuguese tax law (art. 52 of the VAT Code), then deleted.",
           "Contact messages: in the controller's mailbox only as long as needed to handle your request.",
           "Private session photos: as agreed in the photography contract; you can ask for deletion by email.",
           "Provider technical logs: short periods set by each provider (usually up to 30 days).",
