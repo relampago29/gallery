@@ -8,7 +8,7 @@ import { randomUUID } from "crypto";
 
 const MAX_ITEMS = 200;
 
-type ItemInput = {
+type OrderItem = {
   photoId: string;
   eventId: string;
   masterPath: string;
@@ -16,6 +16,12 @@ type ItemInput = {
   pricePerPhoto: number;
   createdAt: number | null;
 };
+
+/** IDs de documentos Firestore: sem "/" para não saltar de coleção. */
+function cleanId(raw: unknown): string {
+  const id = typeof raw === "string" ? raw.trim() : "";
+  return /^[A-Za-z0-9_-]{1,128}$/.test(id) ? id : "";
+}
 
 async function requireUser(req: Request): Promise<string | null> {
   const header = req.headers.get("authorization") || "";
@@ -40,7 +46,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const rawItems: ItemInput[] = Array.isArray(body.items) ? body.items : [];
+    const rawItems: Partial<OrderItem>[] = Array.isArray(body.items) ? body.items : [];
 
     if (!rawItems.length) {
       return NextResponse.json(
@@ -49,58 +55,85 @@ export async function POST(req: Request) {
       );
     }
 
-    // Sanitize & deduplicate
-    const seen = new Set<string>();
-    const items: ItemInput[] = [];
+    // Do browser só aceitamos QUAIS as fotos (eventId + photoId). Preço,
+    // ficheiro e título vêm sempre da base de dados.
+    const wanted = new Map<string, { eventId: string; photoId: string }>();
     for (const raw of rawItems) {
-      if (!raw.photoId || !raw.eventId || !raw.masterPath) continue;
-      if (seen.has(raw.photoId)) continue;
-      seen.add(raw.photoId);
-      items.push({
-        photoId: String(raw.photoId).trim(),
-        eventId: String(raw.eventId).trim(),
-        masterPath: String(raw.masterPath).trim(),
-        title: raw.title ? String(raw.title).trim() : null,
-        pricePerPhoto:
-          typeof raw.pricePerPhoto === "number" ? raw.pricePerPhoto : 0,
-        createdAt: typeof raw.createdAt === "number" ? raw.createdAt : null,
-      });
-      if (items.length >= MAX_ITEMS) break;
+      const eventId = cleanId(raw?.eventId);
+      const photoId = cleanId(raw?.photoId);
+      if (!eventId || !photoId) continue;
+      wanted.set(`${eventId}/${photoId}`, { eventId, photoId });
+      if (wanted.size >= MAX_ITEMS) break;
     }
 
-    if (!items.length) {
+    if (!wanted.size) {
       return NextResponse.json(
         { error: "Nenhuma foto válida." },
         { status: 400 }
       );
     }
 
-    const totalPrice = items.reduce(
-      (sum, i) => sum + (i.pricePerPhoto || 0),
-      0
-    );
-
-    // Group by event for the summary
-    const eventIds = [...new Set(items.map((i) => i.eventId))];
-
     const db = getAdminDb();
-
-    // Fetch event names
+    const eventIds = [...new Set([...wanted.values()].map((w) => w.eventId))];
     const eventNames: Record<string, string> = {};
+    const prices: Record<string, number> = {};
+
     await Promise.all(
       eventIds.map(async (id) => {
-        try {
-          const snap = await db.collection("events").doc(id).get();
-          if (snap.exists) {
-            eventNames[id] = (snap.data()?.title as string) || id;
-          } else {
-            eventNames[id] = id;
-          }
-        } catch {
-          eventNames[id] = id;
-        }
+        const snap = await db.collection("events").doc(id).get();
+        const data = snap.exists ? snap.data() : undefined;
+        if (!data || data.published !== true) return;
+        eventNames[id] = (data.title as string) || id;
+        const price = Number(data.pricePerPhoto);
+        prices[id] = Number.isFinite(price) && price > 0 ? price : 0;
       })
     );
+
+    const resolved = await Promise.all(
+      [...wanted.values()].map(
+        async ({ eventId, photoId }): Promise<OrderItem | null> => {
+          if (!(eventId in prices)) return null;
+          const snap = await db
+            .collection("events")
+            .doc(eventId)
+            .collection("photos")
+            .doc(photoId)
+            .get();
+          const data = snap.exists ? snap.data() : undefined;
+          const masterPath = data?.masterPath;
+          if (
+            typeof masterPath !== "string" ||
+            !masterPath.startsWith(`masters/events/${eventId}/`)
+          ) {
+            return null;
+          }
+          return {
+            photoId,
+            eventId,
+            masterPath,
+            title: typeof data?.title === "string" ? data.title : null,
+            pricePerPhoto: prices[eventId],
+            createdAt:
+              typeof data?.createdAt === "number" ? data.createdAt : null,
+          };
+        }
+      )
+    );
+
+    const items = resolved.filter((i): i is OrderItem => i !== null);
+    // Se alguma foto já não existe, não criamos um pedido diferente do carrinho.
+    if (items.length !== wanted.size) {
+      return NextResponse.json(
+        {
+          error:
+            "Algumas fotos do carrinho já não estão disponíveis. Remove-as e tenta de novo.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const totalPrice =
+      Math.round(items.reduce((sum, i) => sum + i.pricePerPhoto, 0) * 100) / 100;
 
     const publicToken = randomUUID().replace(/-/g, "");
     const now = Date.now();
