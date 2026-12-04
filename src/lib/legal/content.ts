@@ -12,7 +12,7 @@ export const LEGAL_ENTITY = {
   name: "Vanessa Alves Garcia",
   nif: "215054784",
   address: "Avenida do Brasil, n.º 33, 1.º A, 2735-677",
-  email: "vanessa1mc@gmail.com",
+  email: "geral@momentos.work",
   site: "momentos.work",
 };
 
