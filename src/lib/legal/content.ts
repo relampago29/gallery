@@ -4,17 +4,15 @@
  * Baseados no uso REAL de dados do site (ver PR "RGPD"). Se mudar o que o
  * site recolhe — novo fornecedor, analytics, pagamentos online — estes textos
  * têm de ser atualizados.
- *
- * ⚠️ Preencher LEGAL_ENTITY antes de publicar.
  */
 
 export const LEGAL_ENTITY = {
   brand: "Momentos",
   /** Trabalhadora independente (recibos verdes): nome completo, NIF pessoal e domicílio profissional (DL 7/2004, art. 10.º). */
-  name: "[NOME COMPLETO DA VANESSA]",
-  nif: "[NIF]",
-  address: "[MORADA PROFISSIONAL]",
-  email: "geral@momentos.work",
+  name: "Vanessa Alves Garcia",
+  nif: "215054784",
+  address: "Avenida do Brasil, n.º 33, 1.º A",
+  email: "vanessa1mc@gmail.com",
   site: "momentos.work",
 };
 
@@ -27,6 +25,7 @@ type Locale = "pt" | "en";
 
 const E = LEGAL_ENTITY;
 const who = `${E.name}, trabalhadora independente (NIF ${E.nif}), ${E.address}, que usa a marca ${E.brand}`;
+const whoEn = `${E.name}, self-employed (Portuguese tax number ${E.nif}), ${E.address}, trading as ${E.brand}`;
 
 const pt: Record<LegalKey, LegalDoc> = {
   privacy: {
@@ -201,7 +200,7 @@ const en: Record<LegalKey, LegalDoc> = {
     title: "Privacy Policy",
     intro: `This policy explains what personal data ${E.site} collects, why, for how long, and what your rights are. The Portuguese version prevails.`,
     sections: [
-      { h: "1. Controller", p: [`The controller is ${who}. Contact: ${E.email}.`] },
+      { h: "1. Controller", p: [`The controller is ${whoEn}. Contact: ${E.email}.`] },
       {
         h: "2. What we collect and why",
         list: [
@@ -250,7 +249,7 @@ const en: Record<LegalKey, LegalDoc> = {
     title: "Terms of Service",
     intro: `These terms govern the use of ${E.site} and the purchase of digital photos. The Portuguese version prevails.`,
     sections: [
-      { h: "1. Who we are", p: [`The site is run by ${who}. Contact: ${E.email}.`] },
+      { h: "1. Who we are", p: [`The site is run by ${whoEn}. Contact: ${E.email}.`] },
       {
         h: "2. Account",
         list: [
