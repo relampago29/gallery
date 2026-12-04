@@ -20,6 +20,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import NavBar from "@/components/shared/navbar/navbar";
+import DeleteAccountCard from "@/components/account/DeleteAccountCard";
 import {
   UserCircle,
   ShieldCheck,
@@ -443,6 +444,8 @@ export default function DashboardPage() {
                   </button>
                 </div>
               </form>
+
+              {user && <DeleteAccountCard user={user} />}
             </div>
           )}
 

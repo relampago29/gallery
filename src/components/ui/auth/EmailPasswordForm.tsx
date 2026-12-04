@@ -40,6 +40,7 @@ export default function EmailPasswordForm({ callbackUrl }: Props) {
   const [mode, setMode] = useState<Mode>("login");
   const [username, setUsername] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [showForgot, setShowForgot] = useState(false);
@@ -148,6 +149,10 @@ export default function EmailPasswordForm({ callbackUrl }: Props) {
     }
     if (firebasePassword !== confirmPassword) {
       setFirebaseError(t("passwordsDontMatch"));
+      return;
+    }
+    if (!acceptTerms) {
+      setFirebaseError(t("mustAcceptTerms"));
       return;
     }
     setFirebaseLoading(true);
@@ -372,6 +377,31 @@ export default function EmailPasswordForm({ callbackUrl }: Props) {
                 {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
+          </label>
+        )}
+
+        {mode === "signup" && (
+          <label className="flex items-start gap-3 text-xs leading-snug text-white/60 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-white"
+            />
+            <span>
+              {t.rich("acceptTerms", {
+                terms: (chunks) => (
+                  <a href={`/${locale}/termos`} target="_blank" className="underline hover:text-white">
+                    {chunks}
+                  </a>
+                ),
+                privacy: (chunks) => (
+                  <a href={`/${locale}/privacidade`} target="_blank" className="underline hover:text-white">
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </span>
           </label>
         )}
 

@@ -217,7 +217,27 @@
     "statusRejected": "Rejeitado",
     "sessionOrdersLabel": "Sessões privadas",
     "sessionOrdersEmpty": "Ainda não tens encomendas de sessões privadas.",
-    "eventOrdersLabel": "Eventos"
+    "eventOrdersLabel": "Eventos",
+    "deleteAccount": {
+      "title": "Eliminar conta",
+      "subtitle": "Apaga a tua conta e os teus dados pessoais.",
+      "open": "Eliminar a minha conta",
+      "whatHappens": "O que acontece:",
+      "deleted": "A conta, o email e o nome de utilizador são apagados de imediato.",
+      "unpaidDeleted": "Pedidos não pagos são apagados.",
+      "sessionsUnlinked": "Perdes o acesso às sessões privadas (as fotografias ficam com a fotógrafa, conforme o contrato; podes pedir a eliminação por email).",
+      "paidKept": "Pedidos pagos ficam guardados sem nada que te identifique durante o prazo fiscal de 10 anos.",
+      "irreversible": "Esta ação não pode ser desfeita.",
+      "privacyLink": "Ver Política de Privacidade",
+      "passwordPlaceholder": "Password atual",
+      "typeToConfirm": "Escreve {word} para confirmar",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar conta definitivamente",
+      "deleting": "A eliminar…",
+      "wrongPassword": "Password incorreta.",
+      "tooManyRequests": "Demasiadas tentativas. Tenta mais tarde.",
+      "genericError": "Não foi possível eliminar a conta. Tenta novamente."
+    }
   },
   "protofolioHomePage": {
     "highlights": "Destaques",
@@ -268,7 +288,8 @@
     "submitting": "A enviar…",
     "successMessage": "Obrigado! Recebemos a tua mensagem.",
     "errorGeneric": "Algo correu mal. Tenta novamente.",
-    "footerHelp": "Preferes falar já? Envia-nos um email para"
+    "footerHelp": "Preferes falar já? Envia-nos um email para",
+    "privacyLink": "Política de Privacidade"
   },
   "auth": {
     "brand": "Momentos",
@@ -315,7 +336,9 @@
     "operationNotAllowed": "O registo por email/password não está ativado.",
     "emailNotVerified": "Precisas de verificar o teu e-mail antes de aceder.",
     "openWebmail": "Abrir o meu {provider}",
-    "verificationEmailSent": "Enviámos um e-mail de verificação. Confirma a tua conta para continuar."
+    "verificationEmailSent": "Enviámos um e-mail de verificação. Confirma a tua conta para continuar.",
+    "acceptTerms": "Li e aceito os <terms>Termos de Serviço</terms> e tomei conhecimento da <privacy>Política de Privacidade</privacy>.",
+    "mustAcceptTerms": "Tens de aceitar os Termos de Serviço para criar conta."
   },
   "verifyPending": {
     "title": "Verifica o teu e-mail",
@@ -457,7 +480,10 @@
     "hoursLabel": "Horário",
     "emailLabel": "Email",
     "phoneLabel": "Telefone",
-    "openMaps": "Abrir no Google Maps"
+    "openMaps": "Abrir no Google Maps",
+    "mapConsent": "O mapa é fornecido pelo Google Maps, que pode definir cookies próprios.",
+    "mapConsentLink": "Saber mais",
+    "mapLoad": "Mostrar mapa"
   },
   "footer": {
     "tagline": "Momentos guardados para sempre. Fotografia profissional com um olhar sensível e artístico.",
@@ -474,6 +500,10 @@
     "contactTitle": "Contacto",
     "location": "Portugal",
     "rights": "Todos os direitos reservados.",
-    "madeWith": "Feito com ❤️ em Portugal"
+    "madeWith": "Feito com ❤️ em Portugal",
+    "terms": "Termos de Serviço",
+    "privacy": "Privacidade",
+    "cookies": "Cookies",
+    "complaintsBook": "Livro de Reclamações"
   }
 }

@@ -217,7 +217,27 @@
     "statusRejected": "Rejected",
     "sessionOrdersLabel": "Private sessions",
     "sessionOrdersEmpty": "You don't have any private session orders yet.",
-    "eventOrdersLabel": "Events"
+    "eventOrdersLabel": "Events",
+    "deleteAccount": {
+      "title": "Delete account",
+      "subtitle": "Deletes your account and personal data.",
+      "open": "Delete my account",
+      "whatHappens": "What happens:",
+      "deleted": "Your account, email and username are deleted immediately.",
+      "unpaidDeleted": "Unpaid orders are deleted.",
+      "sessionsUnlinked": "You lose access to private sessions (photos stay with the photographer as per the contract; you can ask for deletion by email).",
+      "paidKept": "Paid orders are kept with nothing identifying you for the 10-year tax period.",
+      "irreversible": "This cannot be undone.",
+      "privacyLink": "See Privacy Policy",
+      "passwordPlaceholder": "Current password",
+      "typeToConfirm": "Type {word} to confirm",
+      "cancel": "Cancel",
+      "confirm": "Permanently delete account",
+      "deleting": "Deleting…",
+      "wrongPassword": "Wrong password.",
+      "tooManyRequests": "Too many attempts. Try again later.",
+      "genericError": "Could not delete the account. Please try again."
+    }
   },
   "protofolioHomePage": {
     "highlights": "Highlights",
@@ -268,7 +288,8 @@
     "submitting": "Sending…",
     "successMessage": "Thanks! We've received your message.",
     "errorGeneric": "Something went wrong. Please try again.",
-    "footerHelp": "Prefer to talk now? Email us at"
+    "footerHelp": "Prefer to talk now? Email us at",
+    "privacyLink": "Privacy Policy"
   },
   "auth": {
     "brand": "Momentos",
@@ -315,7 +336,9 @@
     "operationNotAllowed": "Email/password sign-up is not enabled.",
     "emailNotVerified": "You need to verify your email before accessing this area.",
     "openWebmail": "Open my {provider}",
-    "verificationEmailSent": "We sent a verification email. Confirm your account to continue."
+    "verificationEmailSent": "We sent a verification email. Confirm your account to continue.",
+    "acceptTerms": "I have read and accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
+    "mustAcceptTerms": "You must accept the Terms of Service to create an account."
   },
   "verifyPending": {
     "title": "Verify your email",
@@ -457,7 +480,10 @@
     "hoursLabel": "Opening hours",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
-    "openMaps": "Open in Google Maps"
+    "openMaps": "Open in Google Maps",
+    "mapConsent": "The map is provided by Google Maps, which may set its own cookies.",
+    "mapConsentLink": "Learn more",
+    "mapLoad": "Show map"
   },
   "footer": {
     "tagline": "Moments kept forever. Professional photography with a sensitive and artistic eye.",
@@ -474,6 +500,10 @@
     "contactTitle": "Contact",
     "location": "Portugal",
     "rights": "All rights reserved.",
-    "madeWith": "Made with ❤️ in Portugal"
+    "madeWith": "Made with ❤️ in Portugal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "complaintsBook": "Complaints Book"
   }
 }

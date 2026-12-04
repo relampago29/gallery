@@ -3,10 +3,13 @@
 import { useTranslations } from "next-intl";
 import { useSiteInfo } from "@/hooks/useSiteInfo";
 import { MapPin, Clock, Mail, Phone, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { Link } from "@/i18n/navigation";
 
 export default function StudioLocation() {
   const t = useTranslations("studioLocation");
   const { info, loading } = useSiteInfo();
+  const [mapAllowed, setMapAllowed] = useState(false);
 
   // Don't render section if there's no data at all
   const hasAddress = info.address || info.city;
@@ -54,15 +57,36 @@ export default function StudioLocation() {
           {/* Map */}
           {hasMap && (
             <div className="lg:col-span-3 overflow-hidden rounded-3xl border border-white/10 shadow-[0_25px_120px_rgba(0,0,0,0.45)]">
-              <iframe
-                src={info.mapEmbedUrl}
-                className="w-full h-[350px] lg:h-full min-h-[350px]"
-                style={{ border: 0, filter: "invert(90%) hue-rotate(180deg)" }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={t("mapTitle")}
-              />
+              {mapAllowed ? (
+                <iframe
+                  src={info.mapEmbedUrl}
+                  className="w-full h-[350px] lg:h-full min-h-[350px]"
+                  style={{ border: 0, filter: "invert(90%) hue-rotate(180deg)" }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={t("mapTitle")}
+                />
+              ) : (
+                // O Google Maps define cookies de terceiros: só carrega depois
+                // de a pessoa pedir (evita banner de cookies).
+                <div className="flex h-full min-h-[350px] w-full flex-col items-center justify-center gap-4 bg-white/5 p-6 text-center">
+                  <MapPin size={28} className="text-white/40" />
+                  <p className="max-w-sm text-sm text-white/60">
+                    {t("mapConsent")}{" "}
+                    <Link href="/cookies" className="underline hover:text-white">
+                      {t("mapConsentLink")}
+                    </Link>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMapAllowed(true)}
+                    className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-gray-900 transition hover:bg-white/90"
+                  >
+                    {t("mapLoad")}
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
