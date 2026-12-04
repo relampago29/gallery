@@ -11,7 +11,7 @@ export const LEGAL_ENTITY = {
   /** Trabalhadora independente (recibos verdes): nome completo, NIF pessoal e domicílio profissional (DL 7/2004, art. 10.º). */
   name: "Vanessa Alves Garcia",
   nif: "215054784",
-  address: "Avenida do Brasil, n.º 33, 1.º A",
+  address: "Avenida do Brasil, n.º 33, 1.º A, 2735-677",
   email: "vanessa1mc@gmail.com",
   site: "momentos.work",
 };
