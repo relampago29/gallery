@@ -1,8 +1,9 @@
 // src/components/sections/conatct/Contact.tsx
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -22,24 +23,30 @@ const Contact = () => {
   const t = useTranslations("contactHomePage");
   const [state, setState] = useState<FormState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const recaptchaLoaded = useRef(false);
+  const recaptchaPromise = useRef<Promise<void> | null>(null);
 
-  // Load reCAPTCHA v3 script once
-  useEffect(() => {
-    if (recaptchaLoaded.current) return;
-    if (document.querySelector(`script[src*="recaptcha/api.js"]`)) {
-      recaptchaLoaded.current = true;
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
-    recaptchaLoaded.current = true;
-  }, []);
+  // O reCAPTCHA (Google) só é carregado quando a pessoa começa a usar o
+  // formulário — quem só visita a página não recebe cookies da Google.
+  function loadRecaptcha(): Promise<void> {
+    if (recaptchaPromise.current) return recaptchaPromise.current;
+    recaptchaPromise.current = new Promise((resolve, reject) => {
+      if (window.grecaptcha) return resolve();
+      const script = document.createElement("script");
+      script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        recaptchaPromise.current = null;
+        reject(new Error("reCAPTCHA not loaded"));
+      };
+      document.head.appendChild(script);
+    });
+    return recaptchaPromise.current;
+  }
 
   async function getRecaptchaToken(): Promise<string> {
+    await loadRecaptcha();
     return new Promise((resolve, reject) => {
       if (!window.grecaptcha) {
         reject(new Error("reCAPTCHA not loaded"));
@@ -130,7 +137,13 @@ const Contact = () => {
 
         {/* Form card */}
         <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_25px_120px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:p-10">
-          <form onSubmit={onSubmit} className="space-y-5">
+          <form
+            onSubmit={onSubmit}
+            onFocusCapture={() => {
+              loadRecaptcha().catch(() => {});
+            }}
+            className="space-y-5"
+          >
             {/* Honeypot — invisible to real users, catches bots */}
             <div
               className="absolute -left-[9999px] opacity-0 h-0 w-0 overflow-hidden"
@@ -231,7 +244,10 @@ const Contact = () => {
                   className="mt-0.5 h-4 w-4 rounded border-white/20 bg-transparent accent-white"
                 />
                 <span className="text-xs leading-snug text-white/50">
-                  {t("consentText")}
+                  {t("consentText")}{" "}
+                  <Link href="/privacidade" className="underline hover:text-white/80">
+                    {t("privacyLink")}
+                  </Link>
                 </span>
               </label>
 

@@ -166,6 +166,25 @@ export default function Footer() {
           <p className="text-xs text-white/40">
             © {year} Momentos. {t("rights")}
           </p>
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-white/40">
+            <Link href="/termos" className="transition hover:text-white">
+              {t("terms")}
+            </Link>
+            <Link href="/privacidade" className="transition hover:text-white">
+              {t("privacy")}
+            </Link>
+            <Link href="/cookies" className="transition hover:text-white">
+              {t("cookies")}
+            </Link>
+            <a
+              href="https://www.livroreclamacoes.pt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              {t("complaintsBook")}
+            </a>
+          </nav>
           <p className="text-xs text-white/30">{t("madeWith")}</p>
         </div>
       </div>
